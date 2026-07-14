@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes & Todo App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <h1>Notes & Todo App</h1>
+        <p>Save notes, manage tasks, attach images, and copy content or images quickly.</p>
+      </div>
+      <nav>
+        <button id="notesTab" class="tab active">Notes</button>
+        <button id="todosTab" class="tab">Todos</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="notesSection" class="panel active">
+        <div class="panel-header">
+          <h2>Notes</h2>
+          <p>Create a new note with a title, content, and optional image attachment.</p>
+        </div>
+        <form id="noteForm" class="card form-card">
+          <input type="hidden" id="noteId" />
+          <div class="field-row">
+            <label for="noteTitle">Title</label>
+            <input id="noteTitle" type="text" placeholder="Enter note title" />
+          </div>
+          <div class="field-row">
+            <label for="noteContent">Content</label>
+            <textarea id="noteContent" rows="5" placeholder="Write your note..."></textarea>
+          </div>
+          <div class="field-row">
+            <label for="noteImage">Image attachment</label>
+            <input id="noteImage" type="file" accept="image/*" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="saveNote">Save note</button>
+            <button type="button" id="cancelEdit" class="secondary hidden">Cancel edit</button>
+          </div>
+        </form>
+
+        <div id="notesList" class="grid"></div>
+      </section>
+
+      <section id="todosSection" class="panel">
+        <div class="panel-header">
+          <h2>Todo List</h2>
+          <p>Track tasks, mark them complete, and manage your checklist.</p>
+        </div>
+        <form id="todoForm" class="card form-card">
+          <div class="field-row">
+            <label for="todoTitle">Task</label>
+            <input id="todoTitle" type="text" placeholder="Enter todo title" />
+          </div>
+          <div class="field-row">
+            <label for="todoDescription">Details</label>
+            <textarea id="todoDescription" rows="3" placeholder="Add details or subtasks..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit">Add todo</button>
+          </div>
+        </form>
+
+        <div id="todoList" class="grid"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

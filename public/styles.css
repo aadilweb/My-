@@ -1,0 +1,237 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
+}
+* {
+  box-sizing: border-box;
+}
+body, html {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+}
+header {
+  padding: 2rem 1.5rem 1rem;
+  text-align: center;
+}
+.brand h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.brand p {
+  margin: 0.75rem auto 0;
+  max-width: 40rem;
+  color: #4b5563;
+}
+nav {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.85);
+  border-radius: 999px;
+  padding: 0.25rem;
+}
+.tab {
+  border: none;
+  background: transparent;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #4b5563;
+  font-weight: 600;
+}
+.tab.active {
+  background: #4338ca;
+  color: white;
+}
+main {
+  padding: 0 1.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.panel {
+  display: none;
+}
+.panel.active {
+  display: block;
+}
+.panel-header {
+  margin-bottom: 1rem;
+}
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+.panel-header p {
+  margin: 0.35rem 0 0;
+  color: #4b5563;
+}
+.card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 35px rgba(15,23,42,0.05);
+}
+.form-card {
+  margin-bottom: 1.5rem;
+}
+.field-row {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.field-row label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+.field-row input,
+.field-row textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  font-size: 1rem;
+  width: 100%;
+  background: #f9fafb;
+}
+.field-row input:focus,
+.field-row textarea:focus {
+  outline: none;
+  border-color: #4338ca;
+  box-shadow: 0 0 0 4px rgba(67,56,202,0.1);
+}
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+button,
+button.small {
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.85rem 1.25rem;
+  background: #4338ca;
+  color: white;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+button.small {
+  font-size: 0.85rem;
+  padding: 0.55rem 0.9rem;
+}
+button.secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+button.danger {
+  background: #dc2626;
+}
+button:hover {
+  transform: translateY(-1px);
+}
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+.note-card,
+.todo-card {
+  display: grid;
+  gap: 1rem;
+}
+.note-header,
+.todo-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+}
+.note-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.note-card p,
+.todo-card p {
+  margin: 0;
+  color: #374151;
+  line-height: 1.6;
+}
+.note-card small,
+.todo-card small {
+  color: #6b7280;
+}
+.image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+}
+.image-wrapper img {
+  width: 100%;
+  display: block;
+  max-height: 320px;
+  object-fit: contain;
+}
+.image-wrapper button {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: rgba(255,255,255,0.95);
+  color: #111827;
+  border: 1px solid rgba(15,23,42,0.08);
+  padding: 0.5rem 0.75rem;
+}
+.todo-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+}
+.todo-checkbox input {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 1rem;
+  color: #6b7280;
+  background: #f8fafc;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  padding: 0.95rem 1.2rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 18px 50px rgba(15,23,42,0.18);
+  z-index: 10;
+}
+.toast.info {
+  background: #4338ca;
+}
+.toast.error {
+  background: #dc2626;
+}
+.toast.hidden {
+  display: none;
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
